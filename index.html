@@ -16,14 +16,14 @@
 html,body{margin:0;height:100%;background:#FFFDF5;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 #app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #fit{position:relative;flex:none}
-iframe{position:absolute;left:0;top:0;width:1024px;border:0;display:block;background:#FFFDF5;transform-origin:0 0}
+iframe{position:absolute;left:0;top:0;width:834px;border:0;display:block;background:#FFFDF5;transform-origin:0 0}
 </style>
 </head>
 <body>
 <div id="app"><div id="fit"><iframe id="f" src="Flow01Intro.dc.html" title="פלא"></iframe></div></div>
 <script>
 (function(){
-var W=1024,H=1366,f=document.getElementById('f'),fit=document.getElementById('fit');
+var W=834,H=1194,f=document.getElementById('f'),fit=document.getElementById('fit');
 function layout(){
   var vw=window.innerWidth,vh=window.innerHeight,sc,h;
   if(vw<=vh){ sc=vw/W; h=vh/sc; }          // portrait: fill the whole screen, height adapts
