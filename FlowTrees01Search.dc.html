@@ -43,7 +43,7 @@ button{font-family:inherit;font-weight:inherit;color:inherit;cursor:pointer}
 </style>
 </helmet>
 <div dir="rtl" class="r">
-<div class="a" role="img" aria-label="איור גן עדן: אפשר להזיז, להגדיל ולהקטין" style="top:186px;left:0;right:0;bottom:0;overflow:hidden;direction:ltr;background:#9ED46A;touch-action:none;cursor:grab;user-select:none" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" onWheel="{{ onWheel }}" onClickCapture="{{ onClickCap }}">
+<div class="a" role="img" aria-label="איור גן עדן: אפשר להזיז, להגדיל ולהקטין" style="top:186px;left:0;right:0;bottom:0;overflow:hidden;direction:ltr;background:#9ED46A;touch-action:none;cursor:grab;user-select:none;{{ mtop }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" onWheel="{{ onWheel }}" onClickCapture="{{ onClickCap }}">
 <div style="position:absolute;left:0;top:0;width:8000px;height:2000px;transform-origin:0 0;will-change:transform;transform:{{ tf }}">
 <img src="assets/garden.png" alt="" draggable="false" style="position:absolute;left:0;top:0;width:8000px;height:2000px;max-width:none;pointer-events:none;user-select:none">
 <sc-for list="{{ hs }}" as="h" hint-placeholder-count="0"><div role="button" aria-label="{{ h.label }}" onClick="{{ h.click }}" class="a" style="cursor:pointer;border-radius:50%;{{ h.st }}"></div></sc-for>
@@ -53,11 +53,12 @@ button{font-family:inherit;font-weight:inherit;color:inherit;cursor:pointer}
 </div>
 </div>
 
-<div class="a" style="top: 0; left: 0; right: 0; height: 186px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; box-sizing: border-box; background-color: #FFFDF5">
+<div class="a" style="top: 0; left: 0; right: 0; height: 186px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; box-sizing: border-box; background-color: #FFFDF5;transition:opacity .25s ease,transform .3s ease;{{ hdr }}">
 <button aria-label="חזרה" style="width:64px;height:64px;border-radius:50%;border:2px solid currentColor;background:#FFFDF5;box-shadow:0 4px 0 currentColor;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
 <div style="text-align:right"><div style="font-size:24px;text-align:center">ספר בראשית, פרקים ב׳-ג׳</div><h3 style="font-size:32px;text-align:center">סיפור אדם וחוה</h3></div>
 <span style="width:64px"></span>
 </div>
+<button class="a" aria-label="חזרה" style="top:20px;right:24px;width:64px;height:64px;border-radius:50%;border:2px solid currentColor;background:#FFFDF5;box-shadow:0 4px 0 currentColor;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease;{{ fb }}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
 <button class="a" aria-label="רמז" onClick="{{ toggle }}" style="left:56px;bottom:236px;width:72px;height:72px;border-radius:50%;border:2px solid currentColor;background:#FFFDF5;box-shadow:0 4px 0 currentColor;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1.100.7-1.700 1.400-1.700 2.500"></path><path d="M12 19v.01"></path></svg></button>
 <sc-if value="{{ hint }}" hint-placeholder-val="{{ false }}">
 <div role="status" class="a soft" style="left:150px;right:156px;bottom:230px;height:112px;box-sizing:border-box;background:#FFFDF5;border-radius:36px;box-shadow:0 6px 0 rgba(26,26,46,.18);padding:0 24px;display:flex;align-items:center;gap:16px"><span style="position:absolute;left:-9px;top:46px;width:24px;height:24px;background:#FFFDF5;transform:rotate(45deg);border-radius:4px"></span><p style="margin:0;flex:1;font-size:32px;font-weight:600;line-height:1.25;text-align:right">פססט… חפש שני עצים מיוחדים באמצע הגן.</p><button aria-label="להקריא לי" style="order:2;flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#2F6FD0;box-shadow:0 5px 0 #1F4F9E;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg></button></div>
@@ -80,17 +81,19 @@ click(k) { if (this.state.found[k]) return; const found = Object.assign({}, this
 go(to) { const a = document.createElement("a"); a.href = to; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }
 componentDidMount() { const nav = { prev: "FlowAdam03Correct.dc.html", next: "FlowTrees02Riddle.dc.html" }; this._k = (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (document.querySelectorAll("x-dc").length > 1) return; const t = e.target && e.target.tagName; if (t === "INPUT" || t === "TEXTAREA") return; const to = e.key === "ArrowRight" ? nav.next : e.key === "ArrowLeft" ? nav.prev : ""; if (!to) return; e.preventDefault(); const a = document.createElement("a"); a.href = to; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }; document.addEventListener("keydown", this._k); this._rs = () => this.setState(this.fit(this.state.s, this.state.tx, this.state.ty)); window.addEventListener("resize", this._rs); }
 componentWillUnmount() { window.removeEventListener("resize", this._rs); document.removeEventListener("keydown", this._k); if (this._t) clearTimeout(this._t); }
-state = Object.assign({ found: {}, hint: false, s: 0.8, tx: -1764, ty: 0 }, (() => { try { const v = JSON.parse(sessionStorage.getItem("pela-view")); return v && typeof v.s === "number" ? v : {}; } catch (e) { return {}; } })());
+state = Object.assign({ found: {}, hint: false, s: 0.8, tx: -1764, ty: 0 }, (() => { try { const v = JSON.parse(sessionStorage.getItem("pela-view")); return v && typeof v.s === "number" ? { s: v.s, tx: v.tx, ty: v.ty + (v.s > 0.9 ? 186 : 0) } : {}; } catch (e) { return {}; } })());
 g = { pointers: new Map(), pinch: null, moved: false, start: null };
-IW = 8000; IH = 2000; MAXS = 1.5;
+IW = 8000; IH = 2000; MAXS = 1.5; ZT = 0.9;
 get VW() { return window.innerWidth || 1024; }
-get VH() { return Math.max(400, (window.innerHeight || 1366) - 186); }
+get VH() { return Math.max(400, (window.innerHeight || 1366) - (this.state.s > this.ZT ? 0 : 186)); }
 minS() { return Math.max(this.VW / this.IW, this.VH / this.IH); }
 fit(s, tx, ty) {
 const lo = this.minS();
 s = Math.min(this.MAXS, Math.max(lo, s));
+const vh = Math.max(400, (window.innerHeight || 1366) - (s > this.ZT ? 0 : 186));
+if ((this.state.s > this.ZT) !== (s > this.ZT)) ty += s > this.ZT ? 186 : -186;
 tx = Math.min(0, Math.max(this.VW - this.IW * s, tx));
-ty = Math.min(0, Math.max(this.VH - this.IH * s, ty));
+ty = Math.min(0, Math.max(vh - this.IH * s, ty));
 return { s, tx, ty };
 }
 local(e) {
@@ -105,9 +108,11 @@ const r = ns / s;
 this.setState(this.fit(ns, mx - (mx - tx) * r, my - (my - ty) * r));
 }
 renderVals() {
-const { s, tx, ty } = this.state; try { sessionStorage.setItem("pela-view", JSON.stringify({ s, tx, ty })); } catch (e) {}
+const { s, tx, ty } = this.state; try { sessionStorage.setItem("pela-view", JSON.stringify({ s, tx, ty: ty - (s > this.ZT ? 186 : 0) })); } catch (e) {}
 const g = this.g;
+const z = s > this.ZT;
 return {
+hdr: z ? "opacity:0;transform:translateY(-100%);pointer-events:none;" : "", mtop: z ? "top:0;" : "", fb: z ? "" : "opacity:0;pointer-events:none;",
 hs: this.HS.map((h) => ({ label: this.TILES.find((t) => t[0] === h[0])[2], click: () => this.click(h[0]), st: "left:" + h[1] + "px;top:" + h[2] + "px;width:" + h[3] + "px;height:" + h[4] + "px;" + (this.state.found[h[0]] ? "box-shadow:0 0 0 8px rgba(79,157,45,.85);background:rgba(79,157,45,.18);" : "") })),
 tiles: this.TILES.map((t) => ({ label: "צללית: " + t[2], src: t[1], isz: "width:" + t[4] + "px;height:" + t[4] + "px;", done: !!this.state.found[t[0]], bg: this.state.found[t[0]] ? "background:#DDEFC9;" : "background:#FFE3C8;" })),
 hint: this.state.hint, toggle: () => this.setState({ hint: !this.state.hint }),
