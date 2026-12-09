@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>חידה: אדם</title>
+<script src="./support.js"></script><script>(function(){try{var v=JSON.parse(sessionStorage.getItem("pela-view"));if(!v)return;var mo=new MutationObserver(function(){var i=document.querySelector('img[src*="garden.png"]');if(i&&i.style.transform&&i.style.transform.indexOf("0.6")<0&&!i.style.filter){var t="translate("+v.tx+"px, "+v.ty+"px) scale("+v.s+")";if(i.style.transform!==t)i.style.transform=t;}});mo.observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});}catch(e){}})();</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@font-face{font-family:Asimon;font-weight:400;src:url(assets/asimon.otf) format('opentype')}@font-face{font-family:Ploni;font-weight:300;src:url(assets/ploni300.otf) format('opentype')}@font-face{font-family:Ploni;font-weight:400;src:url(assets/ploni400.otf) format('opentype')}@font-face{font-family:Ploni;font-weight:600;src:url(assets/ploni600.otf) format('opentype')}@font-face{font-family:Ploni;font-weight:700;src:url(assets/ploni700.otf) format('opentype')}@font-face{font-family:Ploni;font-weight:800;src:url(assets/ploni800.otf) format('opentype')}</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Ploni,Heebo,sans-serif;font-weight:400;color:#6B5E50}
+h3{margin:0;font-family:Ploni,Heebo,sans-serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+.r{position:relative;width:834px;height:1194px;box-sizing:border-box;background:#FFFDF5;overflow:hidden}
+.a{position:absolute}
+button{font-family:inherit;font-weight:inherit;color:inherit;cursor:pointer}
+.chip{height:56px;box-sizing:border-box;border-radius:28px;padding:0 22px;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:600;box-shadow:0 4px 0 rgba(26,26,46,.18)}
+.tile{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.story{margin:0;font-family:Asimon,Ploni,Heebo,sans-serif;font-weight:400;text-align:center}
+.pill{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;border-radius:42px;min-height:84px;flex:1;border:0;background:#E8710A;box-shadow:0 5px 0 #A84F06;color:#fff;font-size:32px;font-weight:700}
+.pillb{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;border-radius:42px;min-height:84px;flex:1;border:0;background:#2F6FD0;box-shadow:0 5px 0 #1F4F9E;color:#fff;font-size:28px;font-weight:700}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.14);opacity:.55}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1;transform:translate(0,-14px) scale(1)}78%{opacity:1;transform:translate(-325px,-677px) scale(.42) rotate(-8deg)}100%{opacity:0;transform:translate(-325px,-677px) scale(.2)}}
+.fly{animation:fly 2.8s ease-in-out infinite}
+@keyframes bump{0%,72%{transform:scale(1)}86%{transform:scale(1.4)}100%{transform:scale(1)}}
+.bump{animation:bump 2.8s ease-in-out infinite}
+@keyframes hl{0%,25%{transform:translate(0,0) rotate(0)}60%,100%{transform:translate(-22px,12px) rotate(-16deg)}}
+@keyframes hr{0%,25%{transform:translate(0,0) rotate(0)}60%,100%{transform:translate(22px,12px) rotate(16deg)}}
+.hl{animation:hl 2.6s ease-out infinite}
+.hr{animation:hr 2.6s ease-out infinite}
+@keyframes spark{0%,25%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.6) translateY(-14px)}}
+.spark{animation:spark 2.6s ease-out infinite}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rolldown{from{transform:translateY(-600px)}to{transform:none}}
+.unroll{animation:unroll 1.8s ease-out both}
+.rolldown{animation:rolldown 1.8s ease-out both}
+@keyframes dis{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.dis{animation:dis .7s ease-out both}
+
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}@keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.scrim{animation:scrimIn .45s ease-out both!important}.pop{animation:popIn .5s cubic-bezier(.2,.8,.2,1) both!important}.soft{animation:softIn .35s ease-out both}
+</style>
+</helmet>
+<div dir="rtl" class="r">
+<div class="a" style="top:186px;left:0;width:834px;height:1008px;overflow:hidden;direction:ltr;background:#9ED46A"><img src="assets/garden.png" alt="" draggable="false" style="position:absolute;left:0;top:0;width:8000px;height:2000px;max-width:none;transform-origin:0 0;transform:translate(-15px,-444px) scale(0.8);"></div>
+<div class="a" style="top:0;left:0;right:0;height:186px;background:#FFFDF5;display:flex;align-items:center;justify-content:space-between;padding:0 60px;box-sizing:border-box">
+<button aria-label="חזרה" style="width:64px;height:64px;border-radius:50%;border:2px solid currentColor;background:#FFFDF5;box-shadow:0 4px 0 currentColor;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+<div style="text-align:right"><div style="font-size:24px;text-align:center">ספר בראשית, פרקים ב׳-ג׳</div><h3 style="font-size:32px;text-align:center">סיפור אדם וחוה</h3></div>
+<span style="width:64px"></span>
+</div>
+<div class="a scrim" style="top:186px;left:0;right:0;bottom:0;background:rgba(26,26,46,.55)"></div>
+<div role="dialog" aria-label="חידה" class="a pop" style="left: 97px; right: 97px; top: 290px; box-sizing: border-box; background: #FFFDF5; border-radius: 44px; padding: 36px 40px 40px; display: flex; flex-direction: column; align-items: center; gap: 28px; position: absolute; justify-content: flex-start">
+<div style="position:relative;width:100%;height:150px;display:flex;justify-content:center"><div style="display:flex;align-items:center;justify-content:center;gap:8px;height:150px"><img src="assets/adam.png" alt="" style="width:150px;height:150px;object-fit:contain"></div><button aria-label="להקריא לי" style="position:absolute;left:0;top:-4px;width:84px;height:84px;border-radius:50%;border:0;background:#2F6FD0;box-shadow:0 5px 0 #1F4F9E;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg></button></div>
+<div style="width:100%;display:flex;flex-direction:column;gap:6px;text-align:right"><p style="margin:0;font-family:Ploni,Heebo,sans-serif;font-weight:400;font-size:36px;line-height:1.15;text-align:right">זה אדם! הוא היה האדם הראשון בעולם.</p><h3 style="font-size:40px;line-height:1.2;text-align:right">השם שלו מסתתר בתוך מילה אחרת, באיזו?</h3></div>
+<div style="display:flex;gap:14px;width:100%"><a href="FlowAdam03Correct.dc.html" aria-label="תשובה: אדמה" style="flex:1;height:160px;border-radius:28px;background:#EAF4DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;"><span style="font-size:34px;font-weight:700">אדמה</span></a><button aria-label="תשובה: שמיים" onClick="{{ pick1 }}" style="flex:1;height:160px;border-radius:28px;background:#EAF4DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;{{ s1 }}"><span style="font-size:34px;font-weight:700">שמיים</span></button><button aria-label="תשובה: מים" onClick="{{ pick2 }}" style="flex:1;height:160px;border-radius:28px;background:#EAF4DF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;{{ s2 }}"><span style="font-size:34px;font-weight:700">מים</span></button></div>
+<sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}">
+<div role="status" class="soft" style="position:relative;width:100%;box-sizing:border-box;background:#FFE3C8;border-radius:30px;padding:20px 24px;display:flex;align-items:center;gap:16px"><p style="margin:0;flex:1;font-size:32px;font-weight:600;line-height:1.25;text-align:right">כמעט! תחשוב: ממה אלוהים עשה את אדם?</p><button onClick="{{ retry }}" style="flex:none;height:56px;padding:0 24px;border-radius:28px;border:0;background:#E8710A;box-shadow:0 4px 0 #A84F06;color:#fff;font-size:26px;font-weight:700">עוד ניסיון</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+componentDidMount() { const nav = { prev: "FlowAdam01Search.dc.html", next: "FlowAdam03Correct.dc.html" }; this._k = (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (document.querySelectorAll("x-dc").length > 1) return; const t = e.target && e.target.tagName; if (t === "INPUT" || t === "TEXTAREA") return; const to = e.key === "ArrowRight" ? nav.next : e.key === "ArrowLeft" ? nav.prev : ""; if (!to) return; e.preventDefault(); const a = document.createElement("a"); a.href = to; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); }; document.addEventListener("keydown", this._k); }
+componentWillUnmount() { document.removeEventListener("keydown", this._k); }
+state = { w: -1 };
+renderVals() { const w = this.state.w; const dim = (i) => (w === i ? "opacity:.4;filter:saturate(.3);" : ""); return { wrong: w >= 0, s1: dim(1), s2: dim(2), pick1: () => this.setState({ w: 1 }), pick2: () => this.setState({ w: 2 }), retry: () => this.setState({ w: -1 }) }; }
+}
+</script>
+</body>
+</html>
