@@ -108,7 +108,7 @@ renderVals() {
 const { s, tx, ty } = this.state; try { sessionStorage.setItem("pela-view", JSON.stringify({ s, tx, ty })); } catch (e) {}
 const g = this.g;
 return {
-hs: this.HS.map((h) => ({ label: this.TILES.find((t) => t[0] === h[0])[2], click: () => this.click(h[0]), st: "left:" + h[1] + "px;top:" + h[2] + "px;width:" + h[3] + "px;height:" + h[4] + "px;" + (this.state.found[h[0]] ? "box-shadow:0 0 0 8px rgba(79,157,45,.85);background:rgba(79,157,45,.18);" : "") })),
+hs: this.HS.map((h) => ({ label: this.TILES.find((t) => t[0] === h[0])[2], click: () => this.click(h[0]), st: "left:" + h[1] + "px;top:" + h[2] + "px;width:" + h[3] + "px;height:" + h[4] + "px;" + "" })),
 tiles: this.TILES.map((t) => ({ label: "צללית: " + t[2], src: t[1], isz: "width:" + t[4] + "px;height:" + t[4] + "px;", done: !!this.state.found[t[0]], bg: this.state.found[t[0]] ? "background:#DDEFC9;" : "background:#FFE3C8;" })),
 hint: this.state.hint, toggle: () => this.setState({ hint: !this.state.hint }),
 tf: 'translate(' + tx + 'px, ' + ty + 'px) scale(' + s + ')',
